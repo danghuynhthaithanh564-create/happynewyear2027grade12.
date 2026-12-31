@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@900&family=Be+Vietnam+Pro:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#060a1f;font-family:'Be Vietnam Pro',sans-serif;color:#fff}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.center{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#count{font:900 clamp(120px,35vw,300px) 'Playfair Display',serif;text-shadow:0 0 30px #5ab4ff}
+.pop{animation:pop 1s ease-out both}
+@keyframes pop{from{transform:scale(1.8);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:0}}
+h1,h2{opacity:0;transform:scale(.5);transition:1.2s cubic-bezier(.2,1.5,.4,1);line-height:1.15}
+h1{font:400 clamp(44px,10vw,100px) 'Great Vibes',cursive;color:#ffe9b0;text-shadow:0 0 12px #ff9d3c,0 0 30px #ff4f8b}
+h2{font:900 clamp(100px,30vw,270px) 'Playfair Display',serif;background:linear-gradient(100deg,#ffd35a,#fff6d0,#ff9a3d,#ff6fa5,#ffd35a) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ffb34788);animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300%}}
+.show h1,.show h2{opacity:1;transform:none}
+button{font:600 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;border:0;border-radius:99px;padding:14px 28px;color:#3a1600;background:linear-gradient(90deg,#ffd35a,#ff9a5a);box-shadow:0 0 24px #ffb34799}
+#go{margin-top:28px;opacity:0;visibility:hidden;transition:.8s;pointer-events:auto}
+#go.on{opacity:1;visibility:visible}
+#gift{position:fixed;inset:0;z-index:5;display:none;overflow:auto;background:#03061a33;padding:190px 20px 170px}
+#gift.on{display:flex}
+#paper{margin:auto;width:min(440px,100%);padding:30px 24px;text-align:center;color:#4a2a12;background:#fff8e7 repeating-linear-gradient(transparent 0 31px,#e8d5b0 31px 32px);border-radius:6px;box-shadow:0 12px 40px #000a;animation:open .6s ease-out}
+@keyframes open{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+#paper h3{font-size:21px;color:#b3261e;line-height:1.5}
+#wish{font:400 28px/1.6 'Great Vibes',cursive;margin:20px 0}
+#flower,#boomimg{position:fixed;width:150px;height:150px;pointer-events:none}
+#flower{top:12px;left:12px;transform:rotate(135deg)}
+#boomimg{left:8px;bottom:8px}
+#pics{position:fixed;top:14px;right:10px;display:flex}
+#pics a{position:relative;display:block;width:68px;height:88px;margin-left:-8px;padding:4px 4px 18px;background:#fff;box-shadow:0 4px 10px #0008;overflow:hidden;transform:rotate(-7deg)}
+#pics a:nth-child(2){transform:rotate(5deg);margin-top:16px}
+#pics iframe{width:240px;height:264px;border:0;transform:scale(.25);transform-origin:0 0;pointer-events:none}
+#pics span{position:absolute;inset:0}
+@media(min-width:800px){#flower,#boomimg{width:230px;height:230px}#pics a{width:128px;height:160px}#pics iframe{width:360px;height:414px;transform:scale(.333)}}
+#gift.on~#main{visibility:hidden}
+#gift.on~#main #go{visibility:hidden}
+#snd{position:fixed;left:50%;top:env(safe-area-inset-top,0px);margin-top:10px;transform:translateX(-50%);z-index:9;padding:9px 16px;font-size:14px;white-space:nowrap}
+/* ảnh lớn + mọi thứ chuyển động */
+#gift{--w:31vw;padding-top:calc(170px + var(--w)*1.3)}
+#flower{position:absolute;animation:sway 3s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(127deg)}to{transform:rotate(143deg) scale(1.06)}}
+#pics{position:absolute;top:160px;right:0;left:0;justify-content:center;flex-wrap:wrap}
+#pics a,#pics a:nth-child(2){width:var(--w);height:calc(var(--w)*1.25);margin:0 1px;padding:5px 5px 20px;animation:hang 2.6s ease-in-out infinite alternate}
+#pics a:nth-child(2){margin-top:12px;animation-delay:-1.3s}
+#pics a:nth-child(3){animation-delay:-.6s}
+#pics img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes hang{from{transform:rotate(-5deg) translateY(-5px)}to{transform:rotate(5deg) translateY(6px)}}
+#paper{animation:open .6s ease-out,float 3.5s .6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+#paper h3{animation:glow 1.5s ease-in-out infinite alternate}
+@keyframes glow{to{text-shadow:0 0 12px #ffb347;transform:scale(1.04)}}
+#boomimg g{transform-box:fill-box;transform-origin:center;animation:bang 1.8s ease-out infinite}
+#boomimg g:nth-child(2){animation-delay:-.6s}
+#boomimg g:nth-child(3){animation-delay:-1.2s}
+@keyframes bang{0%{transform:scale(.1);opacity:0}30%{opacity:1}100%{transform:scale(1.15);opacity:0}}
+@media(min-width:1100px){#gift{--w:min(15vw,230px);padding-top:100px}#pics{left:auto;top:14px;width:calc(var(--w)*2 + 30px)}}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<canvas id="fw"></canvas>
+<button id="snd">🔇 Bật âm thanh</button>
+<section id="gift">
+  <svg id="flower" viewBox="0 0 100 100"></svg>
+  <div id="pics"></div>
+  <div id="paper"><h3>Chúc mừng bạn đã nhận được lời chúc</h3><p id="wish"></p><button id="shut">Đóng thiệp</button></div>
+  <svg id="boomimg" viewBox="0 0 100 100"></svg>
+</section>
+<div class="center" id="main">
+  <h1>Happy New Year</h1>
+  <h2>2027</h2>
+  <button id="go">🎁 Chạm để mở quà</button>
+</div>
+<div class="center"><div id="count"></div></div>
+<script>
+const $=id=>document.getElementById(id), R=(a,b)=>a+Math.random()*(b-a);
+const bg=$('bg'),fw=$('fw'),b=bg.getContext('2d'),f=fw.getContext('2d');
+let W,H,stars,city,parts=[],rockets=[],start,last=-1,nextFire=0;
+
+// ÂM THANH (tạo trực tiếp bằng Web Audio, không cần file)
+let ac,out,noise,going=true,chimed=false;
+function initAudio(){
+  if(ac){ac.resume();return}
+  try{navigator.audioSession.type='playback'}catch(e){} // iPhone: vẫn phát khi gạt im lặng
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+  ac=new A();out=ac.createGain();out.gain.value=1;out.connect(ac.destination);
+  noise=ac.createBuffer(1,ac.sampleRate*1.5,ac.sampleRate);
+  const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+}
+function env(vol,dur,at){
+  const g=ac.createGain();
+  g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(vol,at+.02);
+  g.gain.exponentialRampToValueAtTime(.001,at+dur);g.connect(out);return g;
+}
+function tone(freq,dur,vol=.3,delay=0,end=freq,type='sine'){
+  if(!ac||ac.state!=='running')return;const at=ac.currentTime+delay,o=ac.createOscillator();
+  o.type=type;o.frequency.setValueAtTime(freq,at);o.frequency.exponentialRampToValueAtTime(end,at+dur);
+  o.connect(env(vol,dur,at));o.start(at);o.stop(at+dur);
+}
+function burst(freq,dur,vol,delay=0){
+  if(!ac||ac.state!=='running')return;const at=ac.currentTime+delay,n=ac.createBufferSource(),l=ac.createBiquadFilter();
+  n.buffer=noise;l.type='lowpass';l.frequency.value=freq;
+  n.connect(l);l.connect(env(vol,dur,at));n.start(at);n.stop(at+dur);
+}
+
+function resize(){
+  W=innerWidth;H=innerHeight;
+  const d=Math.min(devicePixelRatio||1,2);
+  for(const c of [bg,fw]){c.width=W*d;c.height=H*d;c.getContext('2d').setTransform(d,0,0,d,0,0)}
+  stars=Array.from({length:260},()=>({x:R(0,W),y:R(-H*.3,H*.75),r:R(.3,1.5),p:R(0,7)}));
+  city=[];
+  for(const layer of [0,1]){
+    for(let x=-10;x<W;){
+      const w=R(55,120),h=H*(layer?R(.32,.52):R(.46,.74)),win=[];
+      for(let i=10;i<w-12;i+=18)for(let j=16;j<h-12;j+=24)if(Math.random()<.3)win.push([i,j]);
+      city.push({x,w,h,layer,win});x+=w+R(0,6);
+    }
+  }
+}
+// Chòm sao: toạ độ theo tỉ lệ màn hình
+const NODES=[[.08,.2],[.18,.11],[.29,.19],[.4,.09],[.52,.17],[.46,.3],[.31,.33]];
+const LINKS=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,2]];
+
+function scene(t){
+  const k=Math.min(Math.max((t-3.5)/3,0),1), e=k*k*(3-2*k); // ngước nhìn lên
+  const g=b.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'#03061a');g.addColorStop(.6,'#0e1a4a');g.addColorStop(1,e>.5?'#1c2158':'#3b2f6e');
+  b.fillStyle=g;b.fillRect(0,0,W,H);
+  b.fillStyle='#fff';
+  for(const s of stars){
+    b.globalAlpha=.5+.5*Math.sin(t*2+s.p);
+    b.beginPath();b.arc(s.x,s.y+e*H*.22,s.r,0,7);b.fill();
+  }
+  b.globalAlpha=1;
+  // chòm sao nối dần
+  const pts=NODES.map(n=>[n[0]*W,n[1]*H*.65+e*H*.18]);
+  b.strokeStyle='#9fd0ff88';b.lineWidth=1;
+  LINKS.forEach(([i,j],n)=>{
+    const q=Math.min(Math.max((t-.5-n*.35)*2,0),1);if(!q)return;
+    const [x,y]=pts[i],[x2,y2]=pts[j];
+    b.beginPath();b.moveTo(x,y);b.lineTo(x+(x2-x)*q,y+(y2-y)*q);b.stroke();
+  });
+  b.shadowColor='#9fd0ff';b.shadowBlur=14;
+  for(const [x,y] of pts){b.beginPath();b.arc(x,y,3,0,7);b.fill()}
+  // trăng xanh
+  const mx=W*.8,my=H*(.12+e*.14),mr=Math.min(W,H)*.09;
+  b.shadowColor='#4aa8ff';b.shadowBlur=60;
+  const m=b.createRadialGradient(mx-mr*.3,my-mr*.3,mr*.1,mx,my,mr);
+  m.addColorStop(0,'#eafaff');m.addColorStop(.6,'#8fd0ff');m.addColorStop(1,'#3d7fe0');
+  b.fillStyle=m;b.beginPath();b.arc(mx,my,mr,0,7);b.fill();
+  b.shadowBlur=0;b.fillStyle='#2f6cc844';
+  for(const [dx,dy,r] of [[.25,-.2,.18],[-.35,.25,.14],[.2,.4,.1]]){b.beginPath();b.arc(mx+dx*mr,my+dy*mr,r*mr,0,7);b.fill()}
+  // thành phố trượt xuống khi máy quay ngước lên
+  for(const c of city){
+    const y=H-c.h+e*H*(c.layer?.28:.36);
+    b.fillStyle=c.layer?'#070a1c':'#131a3d';b.fillRect(c.x,y,c.w,c.h+H);
+    b.fillStyle=c.layer?'#ffd98a':'#ffd98a99';
+    for(const [i,j] of c.win)b.fillRect(c.x+i,y+j,7,11);
+  }
+}
+function boom(x,y){
+  burst(R(600,1400),1.2,.7);tone(110,.5,.5,0,40);
+  for(let i=0;i<6;i++)burst(7000,.05,.15,R(.2,.9));
+  const hue=R(0,360),n=W<600?70:120;
+  for(let i=0;i<n;i++){
+    const a=R(0,7),v=Math.sqrt(Math.random())*R(4,6);
+    parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,c:`hsl(${hue+R(-20,20)},100%,${R(60,80)}%)`});
+  }
+}
+function fire(){tone(R(350,500),.7,.07,0,R(1100,1500));rockets.push({x:R(W*.15,W*.85),y:H,to:R(H*.12,H*.5)})}
+function dot(x,y,r,c){f.fillStyle=c;f.beginPath();f.arc(x,y,r,0,7);f.fill()}
+function fireworks(dt){
+  f.globalCompositeOperation='destination-out';
+  f.fillStyle=`rgba(0,0,0,${.2*dt})`;f.fillRect(0,0,W,H);
+  f.globalCompositeOperation='lighter';
+  rockets=rockets.filter(r=>{
+    r.y-=H/55*dt;dot(r.x,r.y,2.5,'#ffe7a8');
+    if(r.y<=r.to){boom(r.x,r.y);return false}return true;
+  });
+  parts=parts.filter(p=>{
+    p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.05*dt;p.vx*=.98;p.vy*=.98;p.life-=.012*dt;
+    if(p.life<=0)return false;
+    f.globalAlpha=p.life;dot(p.x,p.y,2,p.c);f.globalAlpha=1;return true;
+  });
+}
+let prev;
+function loop(now){
+  if(going)start??=now;
+  const t=going?(now-start)/1000:0, dt=Math.min((now-(prev??now))/16.7,3);prev=now;
+  scene(t);
+  // đếm 3,2,1,0 bắt đầu từ giây 6.5
+  const s=Math.floor(t-6.5);
+  if(s!==last&&s>=0&&s<=3){
+    last=s;const c=$('count');c.textContent=3-s;
+    c.className='';void c.offsetWidth;c.className='pop';
+    if(s<3)tone(660,.35,.4);else tone(1320,.8,.4);
+    if(s===3){for(let i=0;i<6;i++)setTimeout(fire,i*180)}
+  }
+  if(t>9.5&&t>nextFire){fire();if(Math.random()<.5)fire();nextFire=t+.55}
+  if(t>11.5&&!chimed){ // giai điệu chúc mừng
+    chimed=true;[523,659,784,1047,784,1047,1319].forEach((n,i)=>tone(n,.7,.22,i*.18,n,'triangle'));
+  }
+  if(t>11.5)$('main').classList.add('show');   // chữ: sau pháo hoa 2 giây
+  if(t>14.5)$('go').classList.add('on');       // nút: sau chữ 3 giây
+  fireworks(dt);
+  requestAnimationFrame(loop);
+}
+const LOI_CHUC=[
+ "Chúc đồ thị đời bạn có đạo hàm luôn dương: ngày nào cũng đồng biến.",
+ "Chúc điểm số của bạn là cấp số nhân với công bội lớn hơn 1.",
+ "Chúc khi n tiến tới ngày thi, giới hạn phong độ của bạn là 10.",
+ "Chúc bạn và ước mơ là hai vectơ cùng hướng, càng cộng càng dài.",
+ "Chúc niềm vui của bạn như số pi: kéo dài vô tận, không lặp chu kì.",
+ "Dù có chạm đáy như parabol có a dương, chúc bạn từ đó mà đi lên.",
+ "Như sin² cộng cos² luôn bằng 1, chúc may mắn luôn trọn vẹn bên bạn.",
+ "Chúc bạn tích phân từng nỗ lực nhỏ thành một diện tích thành công thật lớn.",
+ "Chúc xác suất đỗ nguyện vọng một của bạn là biến cố chắc chắn.",
+ "Chúc mọi bài toán khó của đời bạn đều có đường phụ đúng lúc.",
+ "Chúc nỗi lo của bạn là hàm nghịch biến, càng gần ngày thi càng nhỏ.",
+ "Chúc bạn không chỉ tiệm cận mà chạm hẳn vào ước mơ của mình.",
+ "Chúc bạn luôn tìm được nghiệm đẹp, kể cả khi delta của cuộc đời hơi âm.",
+ "Chúc bạn có gia tốc dương trên con đường đến giảng đường.",
+ "Chúc quyết tâm của bạn có quán tính lớn, đã chạy là khó dừng.",
+ "Chúc bạn cộng hưởng đúng tần số với đề thi để biên độ điểm đạt cực đại.",
+ "Chúc may mắn và nỗ lực của bạn giao thoa cùng pha, tạo nên cực đại.",
+ "Chúc nỗi buồn của bạn có chu kì bán rã thật ngắn.",
+ "Chúc áp lực có đè xuống, lực đẩy Archimedes từ gia đình vẫn nâng bạn lên.",
+ "Chúc con đường học tập của bạn như mạch siêu dẫn: điện trở bằng không.",
+ "Chúc bạn tích đủ thế năng hôm nay để bứt phá thành động năng ngày thi.",
+ "Chúc tài năng của bạn như ánh sáng trắng qua lăng kính, rực đủ bảy sắc.",
+ "Chúc sự tự tin của bạn là máy tăng áp: vào phòng thi là tăng vọt.",
+ "Chúc bạn gặp khó khăn chỉ khúc xạ đổi hướng chứ không tắt sáng.",
+ "Chúc lực hấp dẫn giữa bạn và giấy báo trúng tuyển là không thể cưỡng lại.",
+ "Chúc công suất học của bạn cao, hiệu suất tốt mà không quá tải.",
+ "Chúc bạn gặp được người bạn làm chất xúc tác: giúp bạn tiến nhanh mà vẫn là chính mình.",
+ "Chúc tinh thần bạn bền như khí hiếm, trơ trước mọi lời nản lòng.",
+ "Chúc áp lực biến bạn thành kim cương, như carbon dưới nhiệt độ và áp suất cao.",
+ "Chúc bản lĩnh bạn như vàng: để lâu trong không khí vẫn không gỉ.",
+ "Chúc năm 2027 của bạn là phản ứng tỏa nhiệt, ấm áp đến mọi người.",
+ "Chúc bạn luôn giữ pH tâm hồn bằng 7: bình yên và cân bằng.",
+ "Chúc bạn như electron được kích thích: lên mức cao rồi tỏa sáng.",
+ "Chúc bạn và tri thức tạo liên kết cộng hóa trị thật bền vững.",
+ "Chúc thành công của bạn là kết tủa: lắng lại rõ ràng, không tan mất.",
+ "Chúc đời bạn có áp lực thì cân bằng tự chuyển dịch để giảm, đúng như Le Chatelier.",
+ "Chúc mọi kế hoạch của bạn đều đạt hiệu suất phản ứng một trăm phần trăm.",
+ "Chúc hạnh phúc của bạn là dung dịch quá bão hòa, chạm nhẹ là kết tinh.",
+ "Chúc bạn lặng lẽ mà rực rỡ như anh thanh niên giữa Sa Pa.",
+ "Chúc bạn có con mắt đa chiều, nhìn ra sự thật sau chiếc thuyền ngoài xa.",
+ "Chúc sức sống trong bạn luôn bừng lên như Mị trong đêm tình mùa xuân.",
+ "Chúc bạn vượt mọi thác đề bằng tay lái tài hoa của ông lái đò sông Đà.",
+ "Chúc bạn giữ được thiên lương trong sáng và khí phách như Huấn Cao.",
+ "Chúc giữa lúc khó nhất, bạn vẫn tin vào ngày mai như những người trong Vợ nhặt.",
+ "Chúc ước mơ của bạn dạt dào và bền bỉ như Sóng của Xuân Quỳnh.",
+ "Chúc bạn mang khí thế hào hùng mà lãng mạn của đoàn quân Tây Tiến.",
+ "Chúc bạn đi xa đến đâu vẫn vẹn nghĩa tình như người về nhớ Việt Bắc.",
+ "Chúc đời bạn đẹp và sâu lắng như sông Hương trong trang văn Hoàng Phủ.",
+ "Chúc câu chuyện tuổi học trò của bạn mở bài ấn tượng, thân bài rực rỡ, kết bài viên mãn.",
+ "Chúc bạn là nhân vật chính biết tự viết nên bước ngoặt đẹp cho đời mình."
+];
+let lastWish=-1;
+// Bó hoa và pháo hoa (hình tĩnh)
+const at=(n,fn)=>Array.from({length:n},(_,i)=>fn(i,i*2*Math.PI/n)).join('');
+const bloom=(x,y,c)=>at(6,(i,a)=>`<circle cx="${x+7*Math.cos(a)}" cy="${y+7*Math.sin(a)}" r="6" fill="${c}"/>`)+`<circle cx="${x}" cy="${y}" r="5" fill="#ffd35a"/>`;
+const HOA=[[30,32,'#ff6fa5'],[50,20,'#ff8a5c'],[70,32,'#c58bff'],[40,45,'#fff0f5'],[61,46,'#ff5c7a']];
+document.getElementById('flower').innerHTML=HOA.map(([x,y])=>`<path d="M${x} ${y}L50 85" stroke="#4caf50" stroke-width="2"/>`).join('')+HOA.map(h=>bloom(...h)).join('')+'<path d="M30 55L50 92L70 55L50 65Z" fill="#f3d9a4"/><path d="M50 72l-11-5v12zM50 72l11-5v12z" fill="#e0344a"/>';
+document.getElementById('boomimg').innerHTML=[[36,62,32,'#ffd35a'],[70,32,22,'#ff6fa5'],[74,76,18,'#6fd3ff']].map(([x,y,l,c])=>'<g>'+at(14,(i,a)=>`<path d="M${x+l*.3*Math.cos(a)} ${y+l*.3*Math.sin(a)}L${x+l*Math.cos(a)} ${y+l*Math.sin(a)}" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/><circle cx="${x+(l+3)*Math.cos(a)}" cy="${y+(l+3)*Math.sin(a)}" r="1.3" fill="${c}"/>`)+'</g>').join('');
+$('go').onclick=()=>{
+  let i;do i=Math.floor(Math.random()*LOI_CHUC.length);while(i===lastWish);lastWish=i;
+  $('wish').textContent=LOI_CHUC[i];
+  if(!$('pics').innerHTML)$('pics').innerHTML=[1,2,3].map(n=>`<a href="pic${n}.png" target="_blank"><img src="pic${n}.png" alt="Kỷ niệm ${n}"></a>`).join('');
+  $('gift').classList.add('on');
+  initAudio();
+  setTimeout(()=>{
+    burst(3000,.35,.35);
+    [784,988,1175,1568,1976,2349].forEach((n,k)=>tone(n,.9,.2,.15+k*.09));
+  },60);
+};
+$('shut').onclick=()=>{tone(900,.25,.25,0,300);$('gift').classList.remove('on')};
+// BẬT / TẮT ÂM THANH
+let muted=false;
+const isOn=()=>!!ac&&ac.state==='running'&&!muted;
+const label=()=>$('snd').textContent=isOn()?'🔊 Tắt âm thanh':'🔇 Bật âm thanh';
+initAudio();
+if(ac)ac.onstatechange=label;
+label();
+for(const ev of ['pointerup','touchend','click','keydown'])addEventListener(ev,e=>{if(e.target.id!=='snd'&&!muted)initAudio()});
+$('snd').onclick=()=>{
+  if(isOn()){muted=true;out.gain.value=0;label();return}
+  muted=false;initAudio();
+  if(!ac){$('snd').textContent='Trình duyệt không hỗ trợ âm thanh';return}
+  out.gain.value=1;
+  ac.resume().then(()=>{label();tone(880,.5,.4);tone(1320,.7,.4,.15)});
+};
+// Nhạc nền chạy suốt
+let beat=0;
+setInterval(()=>{
+  const c=[[262,330,392,523],[220,262,330,440],[175,220,262,349],[196,247,294,392]][Math.floor(beat/8)%4];
+  const n=c[[0,1,2,3,2,1,2,1][beat%8]]*2;
+  tone(n,.9,.16,0,n,'triangle');
+  if(beat%8===0)tone(c[0],2.6,.2);
+  beat++;
+},350);
+addEventListener('resize',resize);
+resize();requestAnimationFrame(loop);
+</script>
+</body>
+</html>
